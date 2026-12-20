@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#100B19">
+<title>JARVIS V7</title>
+
+<style>
+:root {
+  --bg: #100B19;
+  --purple: #9B75F5;
+  --lavender: #D4C4FF;
+  --white: #F8F5FF;
+  --muted: #B8AEC9;
+  --mint: #42DFA6;
+  --glass: rgba(49, 34, 70, .68);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 24%, #49316D 0%, transparent 48%),
+    linear-gradient(145deg, #171020, #100B19 65%, #21132E);
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 24px 20px;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--purple);
+  border-radius: 50%;
+  border-right-color: transparent;
+  transform: rotate(-35deg);
+}
+
+.status {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 9px var(--mint);
+}
+
+.welcome {
+  align-items: center;
+  text-align: center;
+}
+
+.portal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(78vw, 310px);
+  aspect-ratio: 1;
+  margin: auto 0 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #B99AFF 0 3%, #7750C5 5%, #302047 27%, transparent 68%);
+  filter: drop-shadow(0 0 28px #7951C477);
+}
+
+.portal::before,
+.portal::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 2px solid #A98AF7;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-radius: 50%;
+  transform: rotate(35deg);
+  box-shadow: 0 0 18px #956BFF77;
+  animation: rotate 12s linear infinite;
+}
+
+.portal::after {
+  inset: 22%;
+  border-color: #D4C4FF88;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  animation-direction: reverse;
+  animation-duration: 9s;
+}
+
+.portal-core {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F5ECFF;
+  box-shadow: 0 0 28px 12px #A477FF;
+}
+
+@keyframes rotate {
+  to { transform: rotate(395deg); }
+}
+
+.pill {
+  padding: 10px 18px;
+  border: 1px solid #A68BCE66;
+  border-radius: 30px;
+  background: #39274F99;
+  color: var(--lavender);
+  font-size: 12px;
+}
+
+.welcome h1 {
+  margin: 22px 0 8px;
+  font-size: clamp(35px, 10vw, 45px);
+  line-height: 1.12;
+}
+
+.welcome h1 span {
+  color: var(--lavender);
+}
+
+.description {
+  max-width: 310px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.primary {
+  width: 100%;
+  padding: 17px;
+  border: 1px solid #C6ACFF88;
+  border-radius: 30px;
+  background: linear-gradient(110deg, #8055C7, #49306F);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 28px #8959C733;
+  margin-top: 25px;
+}
+
+.secondary {
+  padding: 15px;
+  color: var(--lavender);
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  margin-bottom: 5px;
+}
+
+.dashboard {
+  padding-bottom: 28px;
+}
+
+.greeting {
+  margin-top: 35px;
+}
+
+.greeting p {
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.greeting h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.ai-area {
+  display: grid;
+  place-items: center;
+  min-height: 205px;
+  margin: 12px 0;
+}
+
+.orb {
+  width: 145px;
+  height: 145px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #E8DCFF, #A784EE 12%, #593C91 34%, #241735 65%, transparent 72%);
+  box-shadow: 0 0 50px #956BFF55;
+  position: relative;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px solid #B99AFF88;
+  border-radius: 50%;
+  transform: scaleY(.42) rotate(-20deg);
+}
+
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px solid #9B75F577;
+  border-radius: 50%;
+  transform: scaleY(.42) rotate(55deg);
+}
+
+.brain-status,
+.glass,
+.workspace-card {
+  border: 1px solid #A78BCB44;
+  background: var(--glass);
+  border-radius: 19px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brain-status {
+  padding: 15px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.brain-status strong {
+  display: block;
+  margin-bottom: 5px;
+  letter-spacing: .5px;
+}
+
+.brain-status small {
+  color: var(--muted);
+}
+
+.section-title {
+  margin: 28px 0 13px;
+  color: var(--lavender);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.workspace-card {
+  min-height: 93px;
+  padding: 15px;
+}
+
+.workspace-card .symbol {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--lavender);
+  font-size: 20px;
+}
+
+.workspace-card strong {
+  display: block;
+  font-size: 13px;
+}
+
+.workspace-card small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.recent {
+  padding: 17px;
+  font-size: 12px;
+}
+
+.recent small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.new-chat {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: 1px solid #A78BCB66;
+  border-radius: 30px;
+  background: #37264D;
+  color: var(--white);
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<section id="welcome" class="screen welcome active">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    JARVIS
+    <span class="status"><span class="dot"></span>SYSTEM</span>
+  </div>
+
+  <div class="portal">
+    <div class="portal-core"></div>
+  </div>
+
+  <div class="pill">✧ Your Assistant 2.0</div>
+
+  <h1>Elevate your<br><span>thinking.</span></h1>
+
+  <p class="description">
+    Discover endless ways your personal AI companion
+    can enhance your thinking.
+  </p>
+
+  <button class="primary" onclick="showDashboard()">Get Started</button>
+  <button class="secondary" onclick="showDashboard()">Sign in</button>
+</section>
+
+<section id="dashboard" class="screen dashboard">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    JARVIS
+    <span class="status"><span class="dot"></span>SYSTEM</span>
+  </div>
+
+  <div class="greeting">
+    <p>Welcome back,</p>
+    <h1>Sir.</h1>
+  </div>
+
+  <div class="ai-area">
+    <div class="orb"></div>
+  </div>
+
+  <div class="brain-status">
+    <strong><span class="dot"></span>BRAIN NOT CONNECTED</strong>
+    <small>Backend connection pending</small>
+  </div>
+
+  <div class="section-title">YOUR WORKSPACE</div>
+
+  <div class="workspace">
+    <div class="workspace-card">
+      <span class="symbol">◎</span>
+      <strong>Neural Core</strong>
+      <small>Brain & processing</small>
+    </div>
+
+    <div class="workspace-card">
+      <span class="symbol">◈</span>
+      <strong>Memory</strong>
+      <small>Knowledge centre</small>
+    </div>
+
+    <div class="workspace-card">
+      <span class="symbol">⌘</span>
+      <strong>Devices</strong>
+      <small>Connected devices</small>
+    </div>
+
+    <div class="workspace-card">
+      <span class="symbol">⚙</span>
+      <strong>Settings</strong>
+      <small>Personalise JARVIS</small>
+    </div>
+  </div>
+
+  <div class="section-title">RECENT CONVERSATIONS</div>
+
+  <div class="glass recent">
+    ◌ &nbsp; No conversations yet
+    <small>Your chats will appear here</small>
+  </div>
+
+  <button class="new-chat" onclick="alert('Chat module coming next')">
+    + &nbsp; New Chat
+  </button>
+</section>
+
+<script>
+function showDashboard() {
+  document.getElementById("welcome").classList.remove("active");
+  document.getElementById("dashboard").classList.add("active");
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
