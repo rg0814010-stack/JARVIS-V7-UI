@@ -8,316 +8,552 @@
 
 <style>
 :root {
-  --bg: #100B19;
-  --purple: #9B75F5;
-  --lavender: #D4C4FF;
-  --white: #F8F5FF;
-  --muted: #B8AEC9;
-  --mint: #42DFA6;
-  --glass: rgba(49, 34, 70, .68);
+  --bg:#100B19;
+  --purple:#9B75F5;
+  --lavender:#D4C4FF;
+  --white:#F8F5FF;
+  --muted:#B8AEC9;
+  --mint:#42DFA6;
+  --glass:rgba(49,34,70,.68);
 }
 
 * {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--white);
-  font-family: Arial, sans-serif;
+  margin:0;
+  min-height:100vh;
+  color:var(--white);
+  font-family:Arial,sans-serif;
   background:
-    radial-gradient(ellipse at 50% 24%, #49316D 0%, transparent 48%),
-    linear-gradient(145deg, #171020, #100B19 65%, #21132E);
+    radial-gradient(ellipse at 50% 24%,#49316D 0%,transparent 48%),
+    linear-gradient(145deg,#171020,#100B19 65%,#21132E);
+}
+
+button,input,textarea {
+  font-family:inherit;
+}
+
+button {
+  cursor:pointer;
 }
 
 .screen {
-  display: none;
-  min-height: 100vh;
-  padding: 24px 20px;
+  display:none;
+  min-height:100vh;
+  padding:24px 20px;
 }
 
 .screen.active {
-  display: flex;
-  flex-direction: column;
+  display:flex;
+  flex-direction:column;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:2px;
 }
 
 .brand-mark {
-  width: 22px;
-  height: 22px;
-  border: 2px solid var(--purple);
-  border-radius: 50%;
-  border-right-color: transparent;
-  transform: rotate(-35deg);
+  width:22px;
+  height:22px;
+  border:2px solid var(--purple);
+  border-radius:50%;
+  border-right-color:transparent;
+  transform:rotate(-35deg);
 }
 
 .status {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
+  margin-left:auto;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
 }
 
 .dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 9px var(--mint);
+  display:inline-block;
+  width:7px;
+  height:7px;
+  margin-right:6px;
+  border-radius:50%;
+  background:var(--mint);
+  box-shadow:0 0 9px var(--mint);
 }
 
 .welcome {
-  align-items: center;
-  text-align: center;
+  align-items:center;
+  text-align:center;
 }
 
 .portal {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(78vw, 310px);
-  aspect-ratio: 1;
-  margin: auto 0 25px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #B99AFF 0 3%, #7750C5 5%, #302047 27%, transparent 68%);
-  filter: drop-shadow(0 0 28px #7951C477);
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:min(78vw,310px);
+  aspect-ratio:1;
+  margin:auto 0 25px;
+  border-radius:50%;
+  background:radial-gradient(circle,#B99AFF 0 3%,#7750C5 5%,#302047 27%,transparent 68%);
+  filter:drop-shadow(0 0 28px #7951C477);
 }
 
-.portal::before,
-.portal::after {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border: 2px solid #A98AF7;
-  border-left-color: transparent;
-  border-right-color: transparent;
-  border-radius: 50%;
-  transform: rotate(35deg);
-  box-shadow: 0 0 18px #956BFF77;
-  animation: rotate 12s linear infinite;
+.portal::before,.portal::after {
+  content:"";
+  position:absolute;
+  inset:12%;
+  border:2px solid #A98AF7;
+  border-left-color:transparent;
+  border-right-color:transparent;
+  border-radius:50%;
+  transform:rotate(35deg);
+  box-shadow:0 0 18px #956BFF77;
+  animation:rotate 12s linear infinite;
 }
 
 .portal::after {
-  inset: 22%;
-  border-color: #D4C4FF88;
-  border-top-color: transparent;
-  border-bottom-color: transparent;
-  animation-direction: reverse;
-  animation-duration: 9s;
+  inset:22%;
+  border-color:#D4C4FF88;
+  border-top-color:transparent;
+  border-bottom-color:transparent;
+  animation-direction:reverse;
+  animation-duration:9s;
 }
 
 .portal-core {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #F5ECFF;
-  box-shadow: 0 0 28px 12px #A477FF;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#F5ECFF;
+  box-shadow:0 0 28px 12px #A477FF;
 }
 
 @keyframes rotate {
-  to { transform: rotate(395deg); }
+  to {transform:rotate(395deg);}
 }
 
 .pill {
-  padding: 10px 18px;
-  border: 1px solid #A68BCE66;
-  border-radius: 30px;
-  background: #39274F99;
-  color: var(--lavender);
-  font-size: 12px;
+  padding:10px 18px;
+  border:1px solid #A68BCE66;
+  border-radius:30px;
+  background:#39274F99;
+  color:var(--lavender);
+  font-size:12px;
 }
 
 .welcome h1 {
-  margin: 22px 0 8px;
-  font-size: clamp(35px, 10vw, 45px);
-  line-height: 1.12;
+  margin:22px 0 8px;
+  font-size:clamp(35px,10vw,45px);
+  line-height:1.12;
 }
 
 .welcome h1 span {
-  color: var(--lavender);
+  color:var(--lavender);
 }
 
 .description {
-  max-width: 310px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
+  max-width:310px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
 }
 
 .primary {
-  width: 100%;
-  padding: 17px;
-  border: 1px solid #C6ACFF88;
-  border-radius: 30px;
-  background: linear-gradient(110deg, #8055C7, #49306F);
-  color: white;
-  font-size: 15px;
-  font-weight: 700;
-  box-shadow: 0 8px 28px #8959C733;
-  margin-top: 25px;
+  width:100%;
+  padding:17px;
+  border:1px solid #C6ACFF88;
+  border-radius:30px;
+  background:linear-gradient(110deg,#8055C7,#49306F);
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  box-shadow:0 8px 28px #8959C733;
+  margin-top:25px;
 }
 
 .secondary {
-  padding: 15px;
-  color: var(--lavender);
-  font-size: 14px;
-  background: transparent;
-  border: 0;
-  margin-bottom: 5px;
+  padding:15px;
+  color:var(--lavender);
+  font-size:14px;
+  background:transparent;
+  border:0;
+  margin-bottom:5px;
 }
 
 .dashboard {
-  padding-bottom: 28px;
+  padding-bottom:28px;
 }
 
 .greeting {
-  margin-top: 35px;
+  margin-top:35px;
 }
 
 .greeting p {
-  margin: 0 0 7px;
-  color: var(--muted);
-  font-size: 14px;
+  margin:0 0 7px;
+  color:var(--muted);
+  font-size:14px;
 }
 
 .greeting h1 {
-  margin: 0;
-  font-size: 32px;
+  margin:0;
+  font-size:32px;
 }
 
 .ai-area {
-  display: grid;
-  place-items: center;
-  min-height: 205px;
-  margin: 12px 0;
+  display:grid;
+  place-items:center;
+  min-height:205px;
+  margin:12px 0;
 }
 
 .orb {
-  width: 145px;
-  height: 145px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #E8DCFF, #A784EE 12%, #593C91 34%, #241735 65%, transparent 72%);
-  box-shadow: 0 0 50px #956BFF55;
-  position: relative;
+  width:145px;
+  height:145px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#E8DCFF,#A784EE 12%,#593C91 34%,#241735 65%,transparent 72%);
+  box-shadow:0 0 50px #956BFF55;
+  position:relative;
 }
 
-.orb::before {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  border: 1px solid #B99AFF88;
-  border-radius: 50%;
-  transform: scaleY(.42) rotate(-20deg);
+.orb::before,.orb::after {
+  content:"";
+  position:absolute;
+  inset:-12px;
+  border:1px solid #B99AFF88;
+  border-radius:50%;
+  transform:scaleY(.42) rotate(-20deg);
 }
 
 .orb::after {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  border: 1px solid #9B75F577;
-  border-radius: 50%;
-  transform: scaleY(.42) rotate(55deg);
+  border-color:#9B75F577;
+  transform:scaleY(.42) rotate(55deg);
 }
 
-.brain-status,
-.glass,
-.workspace-card {
-  border: 1px solid #A78BCB44;
-  background: var(--glass);
-  border-radius: 19px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.brain-status,.glass,.workspace-card {
+  border:1px solid #A78BCB44;
+  background:var(--glass);
+  border-radius:19px;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
 }
 
 .brain-status {
-  padding: 15px;
-  text-align: center;
-  font-size: 12px;
+  padding:15px;
+  text-align:center;
+  font-size:12px;
 }
 
 .brain-status strong {
-  display: block;
-  margin-bottom: 5px;
-  letter-spacing: .5px;
+  display:block;
+  margin-bottom:5px;
+  letter-spacing:.5px;
 }
 
 .brain-status small {
-  color: var(--muted);
+  color:var(--muted);
 }
 
 .section-title {
-  margin: 28px 0 13px;
-  color: var(--lavender);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  margin:28px 0 13px;
+  color:var(--lavender);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
 }
 
 .workspace {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
 
 .workspace-card {
-  min-height: 93px;
-  padding: 15px;
+  min-height:93px;
+  padding:15px;
+  text-align:left;
+  color:var(--white);
+  width:100%;
+  transition:transform .15s,border-color .15s;
+}
+
+.workspace-card:active {
+  transform:scale(.97);
+  border-color:var(--purple);
 }
 
 .workspace-card .symbol {
-  display: block;
-  margin-bottom: 9px;
-  color: var(--lavender);
-  font-size: 20px;
+  display:block;
+  margin-bottom:9px;
+  color:var(--lavender);
+  font-size:20px;
 }
 
 .workspace-card strong {
-  display: block;
-  font-size: 13px;
+  display:block;
+  font-size:13px;
 }
 
 .workspace-card small {
-  display: block;
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 10px;
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:10px;
 }
 
 .recent {
-  padding: 17px;
-  font-size: 12px;
+  padding:17px;
+  font-size:12px;
 }
 
 .recent small {
-  display: block;
-  margin-top: 6px;
-  color: var(--muted);
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+}
+
+.recent-item {
+  display:block;
+  width:100%;
+  padding:10px 0;
+  color:var(--white);
+  text-align:left;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid #A78BCB33;
+  font-size:12px;
 }
 
 .new-chat {
-  width: 100%;
-  padding: 15px;
-  margin-top: 20px;
-  border: 1px solid #A78BCB66;
-  border-radius: 30px;
-  background: #37264D;
-  color: var(--white);
-  font-size: 14px;
+  width:100%;
+  padding:15px;
+  margin-top:20px;
+  border:1px solid #A78BCB66;
+  border-radius:30px;
+  background:#37264D;
+  color:var(--white);
+  font-size:14px;
 }
+
+/* CHAT */
+
+.chat-screen {
+  height:100vh;
+  min-height:100vh;
+  height:100dvh;
+  padding:18px 15px 12px;
+  overflow:hidden;
+}
+
+.chat-header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-bottom:15px;
+  border-bottom:1px solid #A78BCB33;
+}
+
+.back-button {
+  width:38px;
+  height:38px;
+  flex-shrink:0;
+  border:1px solid #A78BCB55;
+  border-radius:50%;
+  background:#37264D;
+  color:var(--white);
+  font-size:20px;
+}
+
+.chat-heading {
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.chat-subtitle {
+  margin-top:4px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.chat-messages {
+  flex:1;
+  overflow-y:auto;
+  padding:18px 2px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  overscroll-behavior:contain;
+}
+
+.message {
+  max-width:86%;
+  padding:13px 15px;
+  border:1px solid #A78BCB44;
+  border-radius:17px;
+  font-size:13px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.message.user {
+  align-self:flex-end;
+  background:linear-gradient(135deg,#67489B,#49306F);
+  border-bottom-right-radius:5px;
+}
+
+.message.jarvis {
+  align-self:flex-start;
+  background:var(--glass);
+  border-bottom-left-radius:5px;
+}
+
+.message-label {
+  display:block;
+  margin-bottom:5px;
+  color:var(--lavender);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.chat-intro {
+  margin:auto 8px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.chat-intro strong {
+  display:block;
+  margin-bottom:7px;
+  color:var(--lavender);
+  font-size:21px;
+}
+
+.chat-composer {
+  display:flex;
+  align-items:flex-end;
+  gap:9px;
+  padding:10px;
+  border:1px solid #A78BCB66;
+  border-radius:23px;
+  background:rgba(36,25,52,.95);
+}
+
+.chat-input {
+  flex:1;
+  min-width:0;
+  max-height:110px;
+  resize:none;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--white);
+  padding:9px 5px;
+  font-size:14px;
+  line-height:1.4;
+}
+
+.chat-input::placeholder {
+  color:#A99DBB;
+}
+
+.send-button {
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  border:0;
+  border-radius:50%;
+  background:linear-gradient(135deg,#A17BF5,#6846A5);
+  color:white;
+  font-size:19px;
+}
+
+.send-button:disabled {
+  opacity:.45;
+}
+
+.chat-note {
+  padding:9px 4px 0;
+  text-align:center;
+  color:#9D91AE;
+  font-size:10px;
+}
+
+/* WORKSPACE DETAIL */
+
+.detail-screen {
+  gap:0;
+}
+
+.detail-back {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:max-content;
+  padding:8px 0;
+  color:var(--lavender);
+  background:transparent;
+  border:0;
+  font-size:13px;
+}
+
+.detail-content {
+  margin-top:42px;
+}
+
+.detail-symbol {
+  font-size:38px;
+  color:var(--lavender);
+  margin-bottom:15px;
+}
+
+.detail-content h1 {
+  margin:0 0 12px;
+  font-size:29px;
+}
+
+.detail-content p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.detail-card {
+  margin-top:25px;
+  padding:18px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.detail-action {
+  margin-top:20px;
+  width:100%;
+  padding:15px;
+  border:1px solid #A78BCB66;
+  border-radius:25px;
+  background:#37264D;
+  color:var(--white);
+  font-size:14px;
+}
+
+@media (max-height:700px) {
+  .greeting {margin-top:20px;}
+  .ai-area {min-height:165px;}
+  .orb {width:125px;height:125px;}
+  .portal {width:min(62vw,250px);}
+}
+
 </style>
 </head>
 
@@ -371,49 +607,293 @@ body {
   <div class="section-title">YOUR WORKSPACE</div>
 
   <div class="workspace">
-    <div class="workspace-card">
+    <button class="workspace-card" onclick="openWorkspace('Neural Core')">
       <span class="symbol">◎</span>
       <strong>Neural Core</strong>
-      <small>Brain & processing</small>
-    </div>
+      <small>Brain &amp; processing</small>
+    </button>
 
-    <div class="workspace-card">
+    <button class="workspace-card" onclick="openWorkspace('Memory')">
       <span class="symbol">◈</span>
       <strong>Memory</strong>
       <small>Knowledge centre</small>
-    </div>
+    </button>
 
-    <div class="workspace-card">
+    <button class="workspace-card" onclick="openWorkspace('Devices')">
       <span class="symbol">⌘</span>
       <strong>Devices</strong>
       <small>Connected devices</small>
-    </div>
+    </button>
 
-    <div class="workspace-card">
+    <button class="workspace-card" onclick="openWorkspace('Settings')">
       <span class="symbol">⚙</span>
       <strong>Settings</strong>
       <small>Personalise JARVIS</small>
-    </div>
+    </button>
   </div>
 
   <div class="section-title">RECENT CONVERSATIONS</div>
 
-  <div class="glass recent">
+  <div class="glass recent" id="recent-list">
     ◌ &nbsp; No conversations yet
     <small>Your chats will appear here</small>
   </div>
 
-  <button class="new-chat" onclick="alert('Chat module coming next')">
-    + &nbsp; New Chat
-  </button>
+  <button class="new-chat" onclick="openChat()">+ &nbsp; New Chat</button>
+</section>
+
+<section id="chat" class="screen chat-screen">
+  <div class="chat-header">
+    <button class="back-button" onclick="showDashboard()" aria-label="Back">‹</button>
+    <div>
+      <div class="chat-heading">JARVIS</div>
+      <div class="chat-subtitle">PERSONAL ASSISTANT · BRAIN OFFLINE</div>
+    </div>
+    <span class="status">V7</span>
+  </div>
+
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-intro" id="chat-intro">
+      <strong>Hello, Sir.</strong>
+      I'm ready to receive your messages.<br>
+      Brain connection is currently pending.
+    </div>
+  </div>
+
+  <div class="chat-composer">
+    <textarea
+      id="chat-input"
+      class="chat-input"
+      rows="1"
+      maxlength="4000"
+      placeholder="Message JARVIS..."
+      aria-label="Message JARVIS"
+    ></textarea>
+    <button class="send-button" id="send-button" onclick="sendMessage()" aria-label="Send message">➤</button>
+  </div>
+
+  <div class="chat-note">JARVIS Brain connection is pending. Messages are stored locally.</div>
+</section>
+
+<section id="detail" class="screen detail-screen">
+  <button class="detail-back" onclick="showDashboard()">‹ &nbsp; Dashboard</button>
+  <div class="detail-content">
+    <div class="detail-symbol" id="detail-symbol">◎</div>
+    <h1 id="detail-title">Neural Core</h1>
+    <p id="detail-description"></p>
+    <div class="glass detail-card" id="detail-info"></div>
+    <button class="detail-action" onclick="openChat()">Open Chat</button>
+  </div>
 </section>
 
 <script>
-function showDashboard() {
-  document.getElementById("welcome").classList.remove("active");
-  document.getElementById("dashboard").classList.add("active");
-  window.scrollTo(0, 0);
-}
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "jarvis_v7_local_chats";
+  const screens = ["welcome","dashboard","chat","detail"];
+
+  let messages = [];
+  let chats = [];
+
+  const workspaceInfo = {
+    "Neural Core": {
+      symbol:"◎",
+      description:"The intelligence and processing centre of JARVIS.",
+      info:"BRAIN STATUS: NOT CONNECTED\n\nThe local JARVIS Brain integration is pending. No external AI service is being used here."
+    },
+    "Memory": {
+      symbol:"◈",
+      description:"Your personal knowledge and conversation memory centre.",
+      info:"LOCAL CHAT HISTORY\n\nMessages sent in this app are stored on this device. Persistent JARVIS Brain memory integration is pending."
+    },
+    "Devices": {
+      symbol:"⌘",
+      description:"Your connected device control workspace.",
+      info:"DEVICE CONNECTIONS: NOT CONFIGURED\n\nPhone automation and connected-device controls will be added after the required integrations and permissions are configured."
+    },
+    "Settings": {
+      symbol:"⚙",
+      description:"Your personal JARVIS configuration space.",
+      info:"JARVIS V7\n\nInterface version: 7\nBrain connection: Pending\nLocal conversation history: Enabled"
+    }
+  };
+
+  function getElement(id) {
+    return document.getElementById(id);
+  }
+
+  function saveChats() {
+    try {
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(chats.slice(0,20)));
+    } catch (error) {
+      console.warn("Local chat storage unavailable",error);
+    }
+  }
+
+  function loadChats() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      chats = Array.isArray(saved) ? saved : [];
+    } catch (error) {
+      chats = [];
+    }
+  }
+
+  function showScreen(id) {
+    screens.forEach(function (screen) {
+      getElement(screen).classList.toggle("active",screen === id);
+    });
+    window.scrollTo(0,0);
+  }
+
+  window.showDashboard = function () {
+    showScreen("dashboard");
+    renderRecent();
+  };
+
+  window.openChat = function (chatIndex) {
+    if (Number.isInteger(chatIndex) && chats[chatIndex]) {
+      messages = Array.isArray(chats[chatIndex].messages)
+        ? chats[chatIndex].messages.slice()
+        : [];
+    } else {
+      messages = [];
+    }
+
+    renderMessages();
+    showScreen("chat");
+    getElement("chat-input").focus();
+  };
+
+  window.openWorkspace = function (name) {
+    const item = workspaceInfo[name];
+    if (!item) return;
+
+    getElement("detail-symbol").textContent = item.symbol;
+    getElement("detail-title").textContent = name;
+    getElement("detail-description").textContent = item.description;
+    getElement("detail-info").textContent = item.info;
+
+    showScreen("detail");
+  };
+
+  function renderMessages() {
+    const container = getElement("chat-messages");
+    container.innerHTML = "";
+
+    if (!messages.length) {
+      const intro = document.createElement("div");
+      intro.className = "chat-intro";
+      intro.innerHTML = "<strong>Hello, Sir.</strong>I'm ready to receive your messages.<br>Brain connection is currently pending.";
+      container.appendChild(intro);
+      return;
+    }
+
+    messages.forEach(function (message) {
+      const bubble = document.createElement("div");
+      bubble.className = "message " + (message.role === "user" ? "user" : "jarvis");
+
+      const label = document.createElement("span");
+      label.className = "message-label";
+      label.textContent = message.role === "user" ? "YOU" : "JARVIS";
+
+      const content = document.createElement("div");
+      content.textContent = message.text;
+
+      bubble.appendChild(label);
+      bubble.appendChild(content);
+      container.appendChild(bubble);
+    });
+
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function storeCurrentChat() {
+    if (!messages.length) return;
+
+    const firstUserMessage = messages.find(function (item) {
+      return item.role === "user";
+    });
+
+    const title = firstUserMessage
+      ? firstUserMessage.text.slice(0,45)
+      : "New conversation";
+
+    chats.unshift({
+      title:title,
+      messages:messages.slice(),
+      updatedAt:Date.now()
+    });
+
+    chats = chats.slice(0,20);
+    saveChats();
+  }
+
+  window.sendMessage = function () {
+    const input = getElement("chat-input");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    messages.push({
+      role:"user",
+      text:text
+    });
+
+    messages.push({
+      role:"jarvis",
+      text:"Sir, your message has been saved locally. My Brain is not connected yet, so I cannot generate an AI response. Once the JARVIS Brain backend is connected, I'll be able to process your request."
+    });
+
+    input.value = "";
+    input.style.height = "auto";
+
+    storeCurrentChat();
+    renderMessages();
+    renderRecent();
+  };
+
+  function renderRecent() {
+    const container = getElement("recent-list");
+    container.innerHTML = "";
+
+    if (!chats.length) {
+      container.textContent = "◌  No conversations yet";
+
+      const small = document.createElement("small");
+      small.textContent = "Your chats will appear here";
+      container.appendChild(small);
+      return;
+    }
+
+    chats.slice(0,5).forEach(function (chat,index) {
+      const button = document.createElement("button");
+      button.className = "recent-item";
+      button.textContent = "◌  " + chat.title;
+      button.addEventListener("click",function () {
+        openChat(index);
+      });
+      container.appendChild(button);
+    });
+  }
+
+  getElement("chat-input").addEventListener("keydown",function (event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+
+  getElement("chat-input").addEventListener("input",function () {
+    this.style.height = "auto";
+    this.style.height = Math.min(this.scrollHeight,110) + "px";
+  });
+
+  loadChats();
+  renderRecent();
+
+})();
 </script>
 
 </body>
