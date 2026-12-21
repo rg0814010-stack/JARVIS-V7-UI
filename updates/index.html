@@ -723,6 +723,88 @@ button {
     return document.getElementById(id);
   }
 
+  let brainConnected = false;
+  let requestCounter = 0;
+  const pendingRequests = Object.create(null);
+
+  function updateBrainStatus(connected, message) {
+    brainConnected = connected;
+
+    const strong = document.querySelector(".brain-status strong");
+    const small = document.querySelector(".brain-status small");
+    const subtitle = document.querySelector(".chat-subtitle");
+    const note = document.querySelector(".chat-note");
+
+    if (strong) {
+      strong.innerHTML = '<span class="dot"></span>' +
+        (connected ? "BRAIN CONNECTED" : "BRAIN NOT CONNECTED");
+    }
+    if (small) small.textContent = message;
+    if (subtitle) {
+      subtitle.textContent = connected
+        ? "PERSONAL ASSISTANT · BRAIN ONLINE"
+        : "PERSONAL ASSISTANT · BRAIN OFFLINE";
+    }
+    if (note) {
+      note.textContent = connected
+        ? "Connected to your local JARVIS Brain."
+        : message;
+    }
+  }
+
+  function refreshBrainStatus() {
+    if (!window.JarvisNative) {
+      updateBrainStatus(false, "Native Brain service unavailable.");
+      return;
+    }
+
+    if (!window.JarvisNative.hasToken()) {
+      updateBrainStatus(false, "API token not configured. Open Settings to connect.");
+      return;
+    }
+
+    const id = "health-" + (++requestCounter);
+    window.JarvisNative.checkBrain(id);
+  }
+
+  window.connectBrain = function () {
+    if (window.JarvisNative) {
+      window.JarvisNative.setupToken();
+    } else {
+      updateBrainStatus(false, "Native Brain service unavailable.");
+    }
+  };
+
+  window.onJarvisTokenStatus = function (saved) {
+    if (saved) refreshBrainStatus();
+  };
+
+  window.onJarvisNativeResult = function (id, result) {
+    if (id.indexOf("health-") === 0) {
+      updateBrainStatus(
+        !!result.success,
+        result.response || "Brain connection unavailable."
+      );
+      return;
+    }
+
+    const pending = pendingRequests[id];
+    if (!pending) return;
+
+    pending.message.text = result.response ||
+      "JARVIS could not generate a response.";
+
+    pending.chat.messages = pending.conversation.slice();
+    saveChats();
+
+    delete pendingRequests[id];
+
+    if (messages === pending.conversation) {
+      renderMessages();
+    }
+    renderRecent();
+  };
+
   function saveChats() {
     try {
       localStorage.setItem(STORAGE_KEY,JSON.stringify(chats.slice(0,20)));
@@ -774,6 +856,18 @@ button {
     getElement("detail-title").textContent = name;
     getElement("detail-description").textContent = item.description;
     getElement("detail-info").textContent = item.info;
+
+    const action = document.querySelector(".detail-action");
+
+    if (action) {
+      if (name === "Settings") {
+        action.textContent = "Connect Brain";
+        action.onclick = window.connectBrain;
+      } else {
+        action.textContent = "Open Chat";
+        action.onclick = function () { openChat(); };
+      }
+    }
 
     showScreen("detail");
   };
@@ -836,22 +930,53 @@ button {
 
     if (!text) return;
 
-    messages.push({
+    if (!window.JarvisNative || !window.JarvisNative.hasToken()) {
+      updateBrainStatus(false, "Connect your API token in Settings first.");
+      messages.push({
+        role:"user",
+        text:text
+      });
+      messages.push({
+        role:"jarvis",
+        text:"Sir, please connect the local JARVIS Brain from Settings before sending messages."
+      });
+      input.value = "";
+      input.style.height = "auto";
+      storeCurrentChat();
+      renderMessages();
+      renderRecent();
+      return;
+    }
+
+    const conversation = messages;
+
+    conversation.push({
       role:"user",
       text:text
     });
 
-    messages.push({
+    const reply = {
       role:"jarvis",
-      text:"Sir, your message has been saved locally. My Brain is not connected yet, so I cannot generate an AI response. Once the JARVIS Brain backend is connected, I'll be able to process your request."
-    });
+      text:"Processing your request..."
+    };
+    conversation.push(reply);
 
     input.value = "";
     input.style.height = "auto";
 
     storeCurrentChat();
+
+    const id = "chat-" + (++requestCounter);
+    pendingRequests[id] = {
+      message:reply,
+      conversation:conversation,
+      chat:chats[0]
+    };
+
     renderMessages();
     renderRecent();
+
+    window.JarvisNative.sendMessage(text, id);
   };
 
   function renderRecent() {
@@ -892,6 +1017,7 @@ button {
 
   loadChats();
   renderRecent();
+  refreshBrainStatus();
 
 })();
 </script>
